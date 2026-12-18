@@ -1,9 +1,10 @@
 import { COURSES, STATES, LICENSE_TYPES } from "./data.js";
 
-export function filterCourses(courses, { state, license, query } = {}) {
+export function filterCourses(courses, { state, license, query, cost } = {}) {
   return courses.filter((course) => {
     if (state && course.state !== state) return false;
     if (license && !course.licenseTypes.includes(license)) return false;
+    if (cost && course.cost !== cost) return false;
     if (query) {
       const q = query.toLowerCase();
       const haystack = [
@@ -47,6 +48,15 @@ export function renderLicenseCheckboxes() {
   }
 }
 
+export function renderCostFilter() {
+  const select = document.getElementById("cost-filter");
+  if (!select) return;
+  const option = document.createElement("option");
+  option.value = "Free";
+  option.textContent = "Free";
+  select.appendChild(option);
+}
+
 export function renderCourses(courses) {
   const grid = document.getElementById("course-grid");
   const count = document.getElementById("result-count");
@@ -76,12 +86,14 @@ export function renderCourses(courses) {
 
 export function setupFilters(initialCourses) {
   const stateSelect = document.getElementById("state-filter");
+  const costSelect = document.getElementById("cost-filter");
   const queryInput = document.getElementById("search-input");
   const licenseInputs = document.querySelectorAll('input[name="license"]');
   const resetBtn = document.getElementById("reset-filters");
 
   function apply() {
     const state = stateSelect ? stateSelect.value : "";
+    const cost = costSelect ? costSelect.value : "";
     const license = [];
     licenseInputs.forEach((input) => {
       if (input.checked) license.push(input.value);
@@ -91,12 +103,14 @@ export function setupFilters(initialCourses) {
     const filtered = filterCourses(initialCourses, {
       state,
       license: activeLicense,
+      cost,
       query,
     });
     renderCourses(filtered);
   }
 
   if (stateSelect) stateSelect.addEventListener("change", apply);
+  if (costSelect) costSelect.addEventListener("change", apply);
   if (queryInput) {
     queryInput.addEventListener("input", apply);
   }
@@ -104,6 +118,7 @@ export function setupFilters(initialCourses) {
   if (resetBtn) {
     resetBtn.addEventListener("click", () => {
       if (stateSelect) stateSelect.selectedIndex = 0;
+      if (costSelect) costSelect.selectedIndex = 0;
       if (queryInput) queryInput.value = "";
       licenseInputs.forEach((input) => (input.checked = false));
       renderCourses(initialCourses);
@@ -114,6 +129,7 @@ export function setupFilters(initialCourses) {
 export function init() {
   renderStateOptions();
   renderLicenseCheckboxes();
+  renderCostFilter();
   renderCourses(COURSES);
   setupFilters(COURSES);
 }

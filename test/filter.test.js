@@ -62,3 +62,19 @@ test("filtering never mutates the original list", () => {
   filterCourses(COURSES, { state: "FL" });
   assert.strictEqual(COURSES.length, before);
 });
+
+test("filter by cost Free returns only free courses", () => {
+  const result = filterCourses(COURSES, { cost: "Free" });
+  assert.strictEqual(result.length, COURSES.length);
+  for (const course of result) {
+    assert.strictEqual(course.cost, "Free");
+  }
+});
+
+test("combined state + cost filter", () => {
+  const result = filterCourses(COURSES, { state: "IN", cost: "Free" });
+  for (const course of result) {
+    assert.strictEqual(course.state, "IN");
+    assert.strictEqual(course.cost, "Free");
+  }
+});

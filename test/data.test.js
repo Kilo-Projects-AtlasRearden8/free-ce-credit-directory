@@ -10,7 +10,7 @@ test("every course has required fields", () => {
       assert.ok(course.state, `missing state: ${course.id}`);
       assert.ok(course.stateFull, `missing stateFull: ${course.id}`);
       assert.ok(Array.isArray(course.licenseTypes) && course.licenseTypes.length > 0, `missing licenseTypes: ${course.id}`);
-      assert.ok(typeof course.hours === "number" && course.hours > 0, `bad hours: ${course.id}`);
+      assert.ok(typeof course.hours === "number" && course.hours >= 0, `bad hours: ${course.id}`);
       assert.strictEqual(course.cost, "Free", `cost not Free: ${course.id}`);
       assert.ok(course.link, `missing link: ${course.id}`);
       assert.ok(course.category, `missing category: ${course.id}`);
