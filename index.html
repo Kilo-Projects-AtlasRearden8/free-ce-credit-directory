@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Free CE Credit Directory — Continuing Education for Nurses & Allied Health</title>
+<meta name="description" content="Free directory of continuing-education courses for nurses and allied health staff, sorted by state and license type, with direct enrollment links. No signup wall.">
+<link rel="preload" as="style" href="style.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="site-header">
+  <div class="wrapper">
+    <h1>Free CE Credit Directory</h1>
+    <p class="tagline">Free continuing-education courses for nurses and allied health staff, sorted by state and license type, with direct enrollment links. No signup wall.</p>
+    <p class="credit">Published by <strong>Asdale Dynamics, LLC</strong> &mdash; beginner-friendly, practical tools.</p>
+  </div>
+</header>
+
+<main class="wrapper">
+  <section class="filters">
+    <div class="filter-group">
+      <label for="state-filter">State</label>
+      <select id="state-filter">
+        <option value="">All states</option>
+      </select>
+    </div>
+    <div class="filter-group">
+      <label>License type</label>
+      <div id="license-filters" class="checkbox-group"></div>
+    </div>
+    <div class="filter-group search-group">
+      <label for="search-input">Search courses</label>
+      <input id="search-input" type="search" placeholder="Title, provider, category...">
+    </div>
+    <button id="reset-filters" class="button button-outline">Reset filters</button>
+  </section>
+
+  <p id="result-count" class="result-count"></p>
+
+  <section id="course-grid" class="course-grid"></section>
+
+  <section class="about">
+    <h2>About this directory</h2>
+    <p>Every course listed here is <strong>free</strong> and links directly to the provider&rsquo;s enrollment page &mdash; no account required to browse. Courses are organized by state and license type so you can quickly find continuing-education (CE) credits that count toward your license renewal.</p>
+    <p><strong>Disclaimer:</strong> This directory is for education only and is not medical advice. Always confirm CE acceptance with your state board of nursing or licensing agency before relying on a course for renewal credit.</p>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrapper">
+    <p>&copy; 2026 Asdale Dynamics, LLC. Licensed under the MIT License. See LICENSE.</p>
+  </div>
+</footer>
+
+<script type="module" src="./data.js"></script>
+<script type="module" src="./app.js"></script>
+</body>
+</html>
